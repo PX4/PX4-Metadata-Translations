@@ -1905,6 +1905,18 @@ This check can be configured via &lt;param&gt;EKF2_ABL_LIM&lt;/param&gt; paramet
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/arming_check/events/4763375/message</name>
+  <message>
+  <source>Mode stopped sending setpoints</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/arming_check/events/4763375/description</name>
+  <message>
+  <source>The mode did not send a setpoint within the timeout it configured. The most common causes are that the application running the mode is stuck or crashed, that the communication with it is interrupted or that the CPU load is too high. The mode can be selected again after selecting another mode or disarming.</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/arming_check/events/4975227/message</name>
   <message>
   <source>GPS Horizontal Speed Drift too high</source>
@@ -2410,6 +2422,18 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/10794072/message</name>
   <message>
   <source>Connection to ground control station lost</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/10817604/message</name>
+  <message>
+  <source>External mode stopped sending setpoints, falling back to internal</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/10817604/description</name>
+  <message>
+  <source>The mode did not send a setpoint within the timeout it configured. The internal mode is used until another mode is selected or the vehicle disarms.</source>
   </message>
 </context>
 <context>

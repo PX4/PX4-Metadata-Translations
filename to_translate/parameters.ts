@@ -13648,7 +13648,7 @@ If GPS is set as reference and EKF2_GPS_CTRL is not 0, the GPS altitude is still
 <context>
   <name>/parameters/EKF2_SEL_IMU_ACC/longDesc</name>
   <message>
-  <source>EKF2 selector acceleration error threshold for comparing accelerometers. Acceleration vector differences larger than this will result in accumulated velocity error.
+  <source>Acceleration difference between an accelerometer and the mean of the other accelerometers above which velocity error accumulates.
 </source>
   </message>
 </context>
@@ -13674,14 +13674,14 @@ If GPS is set as reference and EKF2_GPS_CTRL is not 0, the GPS altitude is still
 <context>
   <name>/parameters/EKF2_SEL_IMU_RAT/longDesc</name>
   <message>
-  <source>EKF2 selector angular rate error threshold for comparing gyros. Angular rate vector differences larger than this will result in accumulated angular error.
+  <source>Angular rate difference between a gyro and the mean of the other gyros above which angular error accumulates.
 </source>
   </message>
 </context>
 <context>
   <name>/parameters/EKF2_SEL_IMU_VEL/shortDesc</name>
   <message>
-  <source>Selector angular threshold</source>
+  <source>Selector velocity threshold</source>
   </message>
 </context>
 <context>
@@ -44939,7 +44939,7 @@ A value less than one disables the TX rate timeout.
 <context>
   <name>/parameters/VT_ARSP_BLEND/longDesc</name>
   <message>
-  <source>Airspeed at which we can start blending both fw and mc controls. Set to 0 to disable.
+  <source>Calibrated airspeed at which we start blending down MC control in the transition to FW (FW control is always fully applied). Scaled by the square root of the weight ratio (WEIGHT_GROSS / WEIGHT_BASE), like VT_ARSP_TRANS. Set &gt;= VT_ARSP_TRANS to keep MC control fully active up to transition airspeed. If airspeed is not measured, we assume constant acceleration from 0 m/s (start of transition) to VT_ARSP_TRANS (after VT_F_TR_OL_TM).
 </source>
   </message>
 </context>
@@ -44952,7 +44952,7 @@ A value less than one disables the TX rate timeout.
 <context>
   <name>/parameters/VT_ARSP_TRANS/longDesc</name>
   <message>
-  <source>Airspeed at which we can switch to fw mode
+  <source>Calibrated airspeed at which the front transition can complete. Scaled by the square root of the weight ratio (WEIGHT_GROSS / WEIGHT_BASE).
 </source>
   </message>
 </context>
@@ -45289,13 +45289,13 @@ Set to 0 do disable this threshold.
 <context>
   <name>/parameters/VT_F_TRANS_DUR/shortDesc</name>
   <message>
-  <source>Duration of a front transition</source>
+  <source>Front transition tilt or pitch-down duration</source>
   </message>
 </context>
 <context>
   <name>/parameters/VT_F_TRANS_DUR/longDesc</name>
   <message>
-  <source>Time in seconds used for a transition
+  <source>Tiltrotor: time to tilt the rotors from VT_TILT_MC to VT_TILT_TRANS. Tailsitter: time to pitch down by 90 degrees. Not used by standard VTOL.
 </source>
   </message>
 </context>

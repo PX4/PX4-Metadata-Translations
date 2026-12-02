@@ -1985,6 +1985,21 @@
               "message": "No rally point configured",
               "name": "check_rally_point_missing"
             },
+            "4763375": {
+              "arguments": [
+                {
+                  "name": "modes",
+                  "type": "navigation_mode_group_t"
+                },
+                {
+                  "name": "health_component_index",
+                  "type": "uint8_t"
+                }
+              ],
+              "description": "The mode did not send a setpoint within the timeout it configured. The most common causes are that the application running the mode is stuck or crashed, that the communication with it is interrupted or that the CPU load is too high. The mode can be selected again after selecting another mode or disarming.",
+              "message": "Mode stopped sending setpoints",
+              "name": "check_external_modes_setpoint_timeout"
+            },
             "4975227": {
               "arguments": [
                 {
@@ -2707,6 +2722,11 @@
             "10794072": {
               "message": "Connection to ground control station lost",
               "name": "commander_gcs_lost"
+            },
+            "10817604": {
+              "description": "The mode did not send a setpoint within the timeout it configured. The internal mode is used until another mode is selected or the vehicle disarms.",
+              "message": "External mode stopped sending setpoints, falling back to internal",
+              "name": "commander_mode_fallback_internal_setpoints"
             },
             "10834203": {
               "arguments": [
