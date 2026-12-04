@@ -8688,6 +8688,31 @@ Has no effect if COM_ARMABLE is 0.
   </message>
 </context>
 <context>
+  <name>/parameters/COM_ARM_RTL_REQ/shortDesc</name>
+  <message>
+  <source>Require a Return destination to arm</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/COM_ARM_RTL_REQ/longDesc</name>
+  <message>
+  <source>Only used when RTL_TYPE is 5 (rally points only), where Return has no destination without a rally point. Set to 0 to only warn.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/COM_ARM_RTL_REQ/values/0/description</name>
+  <message>
+  <source>Disabled</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/COM_ARM_RTL_REQ/values/1/description</name>
+  <message>
+  <source>Enabled</source>
+  </message>
+</context>
+<context>
   <name>/parameters/COM_ARM_SWISBTN/shortDesc</name>
   <message>
   <source>Arm switch is a momentary button</source>
@@ -41848,6 +41873,19 @@ and this parameter value is overridden at simulation startup.
 if SIH_F_CT0 &lt;= 0.
 If SIH_F_CT0 &gt; 0, propeller model with advance ratio J is used
 and this parameter value is overridden at simulation startup.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_IMU_COUNT/shortDesc</name>
+  <message>
+  <source>Number of simulated IMUs</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_IMU_COUNT/longDesc</name>
+  <message>
+  <source>Each IMU has its own noise. Failure injection instance 1 to 3 targets IMU 1 to 3.
 </source>
   </message>
 </context>

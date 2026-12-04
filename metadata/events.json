@@ -1981,7 +1981,7 @@
                   "type": "uint8_t"
                 }
               ],
-              "description": "No rally point is configured. Return mode will fall back to the current position when triggered. Upload at least one rally point, or change <param>RTL_TYPE</param> to silence this warning.\n\n<profile name=\"dev\"> This warning is active when RTL_TYPE is set to 5 (safe points only).\n</profile>",
+              "description": "Return mode falls back to the current position without a rally point. Upload at least one rally point, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 5 (rally points only).\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns.\n</profile>",
               "message": "No rally point configured",
               "name": "check_rally_point_missing"
             },
