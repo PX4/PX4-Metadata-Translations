@@ -3399,6 +3399,10 @@
               "message": "Quad-chute triggered due to minimum altitude breach",
               "name": "vtol_att_ctrl_quadchute_min_alt"
             },
+            "15903356": {
+              "message": "Route rejoin unavailable",
+              "name": "mission_route_rejoin_unavailable"
+            },
             "15909593": {
               "arguments": [
                 {
@@ -3522,6 +3526,10 @@
             "1746622": {
               "message": "Pilot took over using sticks",
               "name": "commander_rc_override"
+            },
+            "1765433": {
+              "message": "Rejoining mission route",
+              "name": "mission_route_rejoin"
             },
             "185258": {
               "message": "Return: land at destination",

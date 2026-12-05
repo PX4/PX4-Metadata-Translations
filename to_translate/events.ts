@@ -3061,6 +3061,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/default/events/15903356/message</name>
+  <message>
+  <source>Route rejoin unavailable</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/default/events/15909593/message</name>
   <message>
   <source>Cruise speed has been constrained by maximum speed</source>
@@ -3191,6 +3197,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/1746622/message</name>
   <message>
   <source>Pilot took over using sticks</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/1765433/message</name>
+  <message>
+  <source>Rejoining mission route</source>
   </message>
 </context>
 <context>

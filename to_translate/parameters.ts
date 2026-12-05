@@ -13046,7 +13046,7 @@ If GPS is set as reference and EKF2_GPS_CTRL is not 0, the GPS altitude is still
 <context>
   <name>/parameters/EKF2_MULTI_IMU/longDesc</name>
   <message>
-  <source>Maximum number of IMUs to use for Multi-EKF. Set 0 to disable. Requires SENS_IMU_MODE 0.
+  <source>Maximum number of IMUs to use for Multi-EKF. Set 0 to disable. Requires SENS_IMU_MODE 0 or 3.
 </source>
   </message>
 </context>
@@ -13661,58 +13661,6 @@ If GPS is set as reference and EKF2_GPS_CTRL is not 0, the GPS altitude is still
   <name>/parameters/EKF2_SEL_ERR_RED/longDesc</name>
   <message>
   <source>EKF2 instances have to be better than the selected by at least this amount before their relative score can be reduced.
-</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_ACC/shortDesc</name>
-  <message>
-  <source>Selector acceleration threshold</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_ACC/longDesc</name>
-  <message>
-  <source>Acceleration difference between an accelerometer and the mean of the other accelerometers above which velocity error accumulates.
-</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_ANG/shortDesc</name>
-  <message>
-  <source>Selector angular threshold</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_ANG/longDesc</name>
-  <message>
-  <source>EKF2 selector maximum accumulated angular error threshold for comparing gyros. Accumulated angular error larger than this will result in the sensor being declared faulty.
-</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_RAT/shortDesc</name>
-  <message>
-  <source>Selector angular rate threshold</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_RAT/longDesc</name>
-  <message>
-  <source>Angular rate difference between a gyro and the mean of the other gyros above which angular error accumulates.
-</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_VEL/shortDesc</name>
-  <message>
-  <source>Selector velocity threshold</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/EKF2_SEL_IMU_VEL/longDesc</name>
-  <message>
-  <source>EKF2 selector maximum accumulated velocity threshold for comparing accelerometers. Accumulated velocity error larger than this will result in the sensor being declared faulty.
 </source>
   </message>
 </context>
@@ -24532,6 +24480,22 @@ Only applies to fixed-wing vehicles.
   </message>
 </context>
 <context>
+  <name>/parameters/MIS_MC_SEG_DIST/shortDesc</name>
+  <message>
+  <source>Leg search margin of the multicopter mission rejoin</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_MC_SEG_DIST/longDesc</name>
+  <message>
+  <source>Mission legs up to this much farther from the vehicle than the nearest leg
+are also considered for the rejoin (MIS_ROUTE_JOIN). Example: with the
+nearest leg 10 m away and the current leg 35 m away, 30 m rejoins the
+current leg.
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/MIS_MNT_YAW_CTL/shortDesc</name>
   <message>
   <source>Enable gimbal yaw control in missions and Hold</source>
@@ -24557,6 +24521,33 @@ If disabled, the vehicle will yaw towards the ROI in Mission and Hold mode.
   <name>/parameters/MIS_MNT_YAW_CTL/values/1/description</name>
   <message>
   <source>Enable</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_ROUTE_JOIN/shortDesc</name>
+  <message>
+  <source>Rejoin the mission route when Mission starts or resumes in flight</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_ROUTE_JOIN/longDesc</name>
+  <message>
+  <source>A multicopter joins the route near it instead of flying to the
+current item. Skipped items do not run. Keep this off for camera
+surveys, which would miss images.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_ROUTE_JOIN/values/0/description</name>
+  <message>
+  <source>Disabled</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_ROUTE_JOIN/values/1/description</name>
+  <message>
+  <source>Enabled</source>
   </message>
 </context>
 <context>
@@ -41173,6 +41164,58 @@ Matched to physical GPS receiver via SENS_GNSS1_ID.
   </message>
 </context>
 <context>
+  <name>/parameters/SENS_IMU_INC_ACC/shortDesc</name>
+  <message>
+  <source>IMU inconsistency acceleration threshold</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_INC_ACC/longDesc</name>
+  <message>
+  <source>Acceleration difference between an accelerometer and the mean of the other accelerometers above which velocity error accumulates.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_INC_ANG/shortDesc</name>
+  <message>
+  <source>IMU inconsistency angle limit</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_INC_ANG/longDesc</name>
+  <message>
+  <source>Accumulated angular error above which a gyro is reported inconsistent. The EKF2 selector then leaves the instances that use it.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_INC_RAT/shortDesc</name>
+  <message>
+  <source>IMU inconsistency angular rate threshold</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_INC_RAT/longDesc</name>
+  <message>
+  <source>Angular rate difference between a gyro and the mean of the other gyros above which angular error accumulates.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_INC_VEL/shortDesc</name>
+  <message>
+  <source>IMU inconsistency velocity limit</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_INC_VEL/longDesc</name>
+  <message>
+  <source>Accumulated velocity error above which an accelerometer is reported inconsistent. The EKF2 selector then leaves the instances that use it.
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/SENS_IMU_MODE/shortDesc</name>
   <message>
   <source>Sensors hub IMU mode</source>
@@ -41188,6 +41231,18 @@ Matched to physical GPS receiver via SENS_GNSS1_ID.
   <name>/parameters/SENS_IMU_MODE/values/1/description</name>
   <message>
   <source>Publish primary IMU selection</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_MODE/values/2/description</name>
+  <message>
+  <source>Publish primary IMU selection, rate control on the median of all gyros</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SENS_IMU_MODE/values/3/description</name>
+  <message>
+  <source>Disabled (multi-EKF selection), rate control on the median of all gyros</source>
   </message>
 </context>
 <context>
