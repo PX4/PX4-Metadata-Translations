@@ -24325,7 +24325,9 @@ vehicle's attitude) and their sending rates.
   <name>/parameters/MBE_ENABLE/longDesc</name>
   <message>
   <source>This enables continuous calibration of the magnetometers
-before takeoff using gyro data.
+before takeoff using gyro data. Rotate the vehicle by hand while
+disarmed, away from metal objects, vehicles and electronics that
+disturb the magnetic field.
 </source>
   </message>
 </context>

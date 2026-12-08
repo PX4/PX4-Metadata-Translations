@@ -2964,6 +2964,11 @@
               "message": "DAA: ignored",
               "name": "navigator_traffic_ignore"
             },
+            "12440190": {
+              "description": "The application running the mode shut it down while it was selected. The mode registered a fallback mode, which is used instead of the failsafe action.",
+              "message": "External mode unregistered, switching to its fallback mode",
+              "name": "commander_mode_fallback_unregistered"
+            },
             "12464476": {
               "message": "Ready for throw launch",
               "name": "mc_throw_launch_ready"
@@ -3105,6 +3110,20 @@
               ],
               "message": "Distance between waypoint and gate too close: {1:.3m} (minimum: {2:.3m})",
               "name": "navigator_mis_wp_gate_too_close"
+            },
+            "1342241": {
+              "arguments": [
+                {
+                  "name": "arg0",
+                  "type": "px4::navigation_mode_t"
+                },
+                {
+                  "name": "arg1",
+                  "type": "px4::navigation_mode_t"
+                }
+              ],
+              "message": "Mode {1} completed, switching to handover mode {2}",
+              "name": "commander_mode_handover"
             },
             "13440627": {
               "arguments": [
@@ -3391,6 +3410,11 @@
               "message": "parameter_rc_channel_index out of bounds",
               "name": "mavlink_param_rc_chan_out_of_bounds"
             },
+            "15788409": {
+              "description": "The mode did not send a setpoint within the timeout it configured. The mode registered a fallback mode, which is used instead of the failsafe action.",
+              "message": "External mode stopped sending setpoints, switching to its fallback mode",
+              "name": "commander_mode_fallback_registered_setpoints"
+            },
             "15869512": {
               "message": "Quad-chute triggered due to transition timeout",
               "name": "vtol_att_ctrl_quadchute_tout"
@@ -3462,6 +3486,10 @@
             "16223078": {
               "message": "Landing aborted by operator",
               "name": "fixedwing_position_control_landing_abort_status_operator_abort"
+            },
+            "1627525": {
+              "message": "Emergency geofence breach ended",
+              "name": "navigator_gf_emer_breach_ended"
             },
             "16329867": {
               "arguments": [
@@ -4008,6 +4036,10 @@
               "message": "No airspeed sensor detected, switching to non-airspeed mode",
               "name": "airspeed_selector_switch"
             },
+            "5209418": {
+              "message": "Contingency geofence breach ended",
+              "name": "navigator_gf_cont_breach_ended"
+            },
             "5248520": {
               "message": "Return: cannot follow the mission; flying directly",
               "name": "rtl_mission_executor_failed"
@@ -4270,6 +4302,11 @@
               ],
               "message": "Manual control regained after {1:.1} s",
               "name": "commander_rc_regained"
+            },
+            "7161981": {
+              "description": "The application running the mode might have crashed or the CPU load is too high. The mode registered a fallback mode, which is used instead of the failsafe action.",
+              "message": "External mode is unresponsive, switching to its fallback mode",
+              "name": "commander_mode_fallback_registered"
             },
             "7186357": {
               "description": "<param>MC_AIRMODE</param> is now set to roll/pitch airmode.",
@@ -4536,6 +4573,10 @@
             "8865457": {
               "message": "Geofence: import error",
               "name": "navigator_geofence_import_failed"
+            },
+            "8865530": {
+              "message": "Mission upload over Iridium timed out, aborting transfer",
+              "name": "mavlink_mission_iridium_timeout"
             },
             "8894709": {
               "message": "Mission rejected: the landing point must be outside the orbit radius",

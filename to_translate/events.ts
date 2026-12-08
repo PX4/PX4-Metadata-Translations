@@ -2646,6 +2646,18 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/default/events/12440190/message</name>
+  <message>
+  <source>External mode unregistered, switching to its fallback mode</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/12440190/description</name>
+  <message>
+  <source>The application running the mode shut it down while it was selected. The mode registered a fallback mode, which is used instead of the failsafe action.</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/default/events/12464476/message</name>
   <message>
   <source>Ready for throw launch</source>
@@ -2769,6 +2781,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/13378512/message</name>
   <message>
   <source>Distance between waypoint and gate too close: {1:.3m} (minimum: {2:.3m})</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/1342241/message</name>
+  <message>
+  <source>Mode {1} completed, switching to handover mode {2}</source>
   </message>
 </context>
 <context>
@@ -3049,6 +3067,18 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/default/events/15788409/message</name>
+  <message>
+  <source>External mode stopped sending setpoints, switching to its fallback mode</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/15788409/description</name>
+  <message>
+  <source>The mode did not send a setpoint within the timeout it configured. The mode registered a fallback mode, which is used instead of the failsafe action.</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/default/events/15869512/message</name>
   <message>
   <source>Quad-chute triggered due to transition timeout</source>
@@ -3119,6 +3149,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/16223078/message</name>
   <message>
   <source>Landing aborted by operator</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/1627525/message</name>
+  <message>
+  <source>Emergency geofence breach ended</source>
   </message>
 </context>
 <context>
@@ -3681,6 +3717,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/default/events/5209418/message</name>
+  <message>
+  <source>Contingency geofence breach ended</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/default/events/5248520/message</name>
   <message>
   <source>Return: cannot follow the mission; flying directly</source>
@@ -3963,6 +4005,18 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/default/events/7161981/message</name>
+  <message>
+  <source>External mode is unresponsive, switching to its fallback mode</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/7161981/description</name>
+  <message>
+  <source>The application running the mode might have crashed or the CPU load is too high. The mode registered a fallback mode, which is used instead of the failsafe action.</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/default/events/7186357/message</name>
   <message>
   <source>Yaw Airmode requires disabling the stick arm gesture</source>
@@ -4183,6 +4237,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/8865457/message</name>
   <message>
   <source>Geofence: import error</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/8865530/message</name>
+  <message>
+  <source>Mission upload over Iridium timed out, aborting transfer</source>
   </message>
 </context>
 <context>
