@@ -4285,10 +4285,6 @@
               "message": "Airspeed sensor failure detected. Check connection and reboot",
               "name": "airspeed_selector_sensor_failure_disarmed"
             },
-            "7067274": {
-              "message": "Mission start denied! No valid mission",
-              "name": "commander_mission_start_denied_no_mission"
-            },
             "710679": {
               "message": "Mission failure: unable to reach heading within timeout",
               "name": "navigator_mission_failure_heading"

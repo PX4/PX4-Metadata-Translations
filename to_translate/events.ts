@@ -3987,12 +3987,6 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
-  <name>/components/1/event_groups/default/events/7067274/message</name>
-  <message>
-  <source>Mission start denied! No valid mission</source>
-  </message>
-</context>
-<context>
   <name>/components/1/event_groups/default/events/710679/message</name>
   <message>
   <source>Mission failure: unable to reach heading within timeout</source>
