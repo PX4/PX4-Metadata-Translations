@@ -7429,7 +7429,7 @@ the drone properly.
   <message>
   <source>Power Module / Analog: board ADC inputs (onboard or external analog power module) or an I2C power monitor (e.g. INA226).
 External: MAVLink or CAN battery status messages, or an external driver.
-ESCs: esc_status from ESC telemetry; requires voltage and current.
+ESCs: esc_status from ESC telemetry, which must report voltage and current.
 </source>
   </message>
 </context>
@@ -7656,7 +7656,7 @@ it drops off to a voltage level damaging the cells.
   <message>
   <source>Power Module / Analog: board ADC inputs (onboard or external analog power module) or an I2C power monitor (e.g. INA226).
 External: MAVLink or CAN battery status messages, or an external driver.
-ESCs: esc_status from ESC telemetry; requires voltage and current.
+ESCs: esc_status from ESC telemetry, which must report voltage and current.
 </source>
   </message>
 </context>
@@ -7883,7 +7883,7 @@ it drops off to a voltage level damaging the cells.
   <message>
   <source>Power Module / Analog: board ADC inputs (onboard or external analog power module) or an I2C power monitor (e.g. INA226).
 External: MAVLink or CAN battery status messages, or an external driver.
-ESCs: esc_status from ESC telemetry; requires voltage and current.
+ESCs: esc_status from ESC telemetry, which must report voltage and current.
 </source>
   </message>
 </context>
@@ -10826,7 +10826,7 @@ Auto modes are: Hold, Takeoff, Land, Return, Descend, Follow Target, Precland, O
 <context>
   <name>/parameters/COM_RC_IN_MODE/longDesc</name>
   <message>
-  <source>RC receiver or MAVLink joystick (MANUAL_CONTROL). Priority modes switch to a higher-priority source as soon as it becomes valid. MAVL 1 is the lower MAVLink instance.
+  <source>RC receiver or MAVLink joystick (MANUAL_CONTROL message). Priority modes switch to a higher-priority source as soon as it becomes valid. MAVL 1 is the lower MAVLink instance.
 </source>
   </message>
 </context>
@@ -12188,7 +12188,7 @@ only fused when landing_target_pose.rel_vel_ekf2_valid is true.
 <context>
   <name>/parameters/EKF2_BCOEF_X/longDesc</name>
   <message>
-  <source>Bluff body drag along the forward/reverse axis, which scales with speed squared. Rotor drag is set by EKF2_MCOEF. Only used when EKF2_DRAG_CTRL is enabled. Set to 0 to disable for this axis.
+  <source>Bluff body drag along the forward/reverse axis, which scales with speed squared. Rotor drag is set by EKF2_MCOEF. Only used when EKF2_DRAG_CTRL is enabled. Set to 1 or less to disable for this axis.
 </source>
   </message>
 </context>
@@ -12201,7 +12201,7 @@ only fused when landing_target_pose.rel_vel_ekf2_valid is true.
 <context>
   <name>/parameters/EKF2_BCOEF_Y/longDesc</name>
   <message>
-  <source>Bluff body drag along the right/left axis, which scales with speed squared. Rotor drag is set by EKF2_MCOEF. Only used when EKF2_DRAG_CTRL is enabled. Set to 0 to disable for this axis.
+  <source>Bluff body drag along the right/left axis, which scales with speed squared. Rotor drag is set by EKF2_MCOEF. Only used when EKF2_DRAG_CTRL is enabled. Set to 1 or less to disable for this axis.
 </source>
   </message>
 </context>
@@ -13507,7 +13507,7 @@ If GPS is set as reference and EKF2_GPS_CTRL is not 0, the GPS altitude is still
 <context>
   <name>/parameters/EKF2_RNG_CTRL/longDesc</name>
   <message>
-  <source>WARNING: range finders are less reliable and can have unexpected errors. For accurate height above ground, use MPC_ALT_MODE instead, unless baro errors cause problems at takeoff and landing. Fuses range as an additional height source. Conditional mode only fuses it below EKF2_RNG_A_VMAX speed and EKF2_RNG_A_HMAX height, where rotor wash corrupts the baro; for vertical takeoff and landing with no horizontal flight below EKF2_RNG_A_HMAX.
+  <source>WARNING: range finders are less reliable and can have unexpected errors. For accurate height above ground, use MPC_ALT_MODE instead, unless baro errors cause problems at takeoff and landing. Conditional mode fuses range only below EKF2_RNG_A_VMAX speed and EKF2_RNG_A_HMAX height, where rotor wash corrupts the baro. Conditional mode is intended for vertical takeoff and landing with no horizontal flight below EKF2_RNG_A_HMAX.
 </source>
   </message>
 </context>
@@ -33637,7 +33637,7 @@ If set &lt;= 0.0, defaults to 0.9 * takeoff airspeed (see FW_TKO_AIRSPD)
 <context>
   <name>/parameters/SDLOG_DIRS_MAX/longDesc</name>
   <message>
-  <source>At log start, oldest log directories are deleted to stay within this count. Independent of SDLOG_ROTATE and SDLOG_MAX_SIZE, e.g. to cap logs by count in SITL. Set to 0 to disable.
+  <source>At log start, the oldest log directories are deleted to stay within this count. This cleanup is independent of SDLOG_ROTATE and SDLOG_MAX_SIZE. Set to 0 to disable.
 </source>
   </message>
 </context>
@@ -33756,7 +33756,7 @@ If set &lt;= 0.0, defaults to 0.9 * takeoff airspeed (see FW_TKO_AIRSPD)
 <context>
   <name>/parameters/SDLOG_PROFILE/bitmask/2/description</name>
   <message>
-  <source>Thermal calibration (high-rate raw IMU and baro)</source>
+  <source>Thermal calibration (low-rate raw IMU, baro and mag)</source>
   </message>
 </context>
 <context>
@@ -33822,7 +33822,7 @@ If set &lt;= 0.0, defaults to 0.9 * takeoff airspeed (see FW_TKO_AIRSPD)
 <context>
   <name>/parameters/SDLOG_ROTATE/longDesc</name>
   <message>
-  <source>The limit includes the log being written. Oldest logs are deleted at log start (not boot), leaving room for a file of up to SDLOG_MAX_SIZE, so logs can be downloaded before deletion. 100 lets logs fill the disk. Set to 0 to disable.
+  <source>The limit includes the log being written. The oldest logs are deleted at log start, not boot, so logs can be downloaded first; room is left for a file of up to SDLOG_MAX_SIZE. 100 lets logs fill the disk. Set to 0 to disable.
 </source>
   </message>
 </context>
@@ -39797,14 +39797,7 @@ This only affects the signal sent to the controllers, not the estimators. 0 disa
 <context>
   <name>/parameters/IMU_DGYRO_CUTOFF/longDesc</name>
   <message>
-  <source>The cutoff frequency for the 2nd order butterworth filter used on
-the time derivative of the measured angular velocity, also known as
-the D-term filter in the rate controller. The D-term uses the derivative of
-the rate and thus is the most susceptible to noise. Therefore, using
-a D-term filter allows to increase IMU_GYRO_CUTOFF, which
-leads to reduced control latency and permits to increase the P gains.
-
-A value of 0 disables the filter.
+  <source>The cutoff frequency for the 1st order low pass filter on the time derivative of the measured angular velocity (the D-term filter in the rate controller). The D-term is the most noise-sensitive part of the rate controller, so filtering it lets IMU_GYRO_CUTOFF be raised, which reduces control latency and allows higher P gains. A value of 0 disables the filter.
 </source>
   </message>
 </context>
@@ -39966,6 +39959,13 @@ Requires ESC RPM feedback or onboard FFT (IMU_GYRO_FFT_EN).
   <name>/parameters/IMU_GYRO_FFT_SNR/shortDesc</name>
   <message>
   <source>IMU gyro FFT SNR</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/IMU_GYRO_FFT_SNR/longDesc</name>
+  <message>
+  <source>Minimum signal-to-noise ratio to start tracking a new peak, as 10 log10 of the peak magnitude over the mean magnitude of the other FFT bins.
+</source>
   </message>
 </context>
 <context>
@@ -45158,7 +45158,7 @@ For standard vtol and tiltrotors a controller is used to track this value during
 <context>
   <name>/parameters/VT_ELEV_MC_LOCK/longDesc</name>
   <message>
-  <source>If set to 1 the control surfaces are locked at the disarmed value in multicopter mode.
+  <source>If set to 1 the control surfaces are locked at their trim position in multicopter mode.
 </source>
   </message>
 </context>
