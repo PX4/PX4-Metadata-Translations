@@ -24426,7 +24426,7 @@ A negative value disables the feature.
 <context>
   <name>/parameters/MAN_OVERRIDE_SPD/longDesc</name>
   <message>
-  <source>Stick velocity above which the pilot regains control by switching to Position mode (or Altitude if position is unavailable). Unit: normalized stick travel per second — at 1.0, moving a stick half its range in ~0.5s triggers it. A negative value disables the feature. Only applies to multicopters and VTOLs in MC mode.
+  <source>Stick velocity above which the pilot regains control by switching to Position mode (or Altitude if position is unavailable). Unit: normalized stick travel per second — at 1.0, moving a stick half its range in ~0.5s triggers it. A negative value disables the feature. Applies to Auto, Offboard, and registered external modes that do not require manual control, on multicopters and VTOLs in MC mode.
 </source>
   </message>
 </context>

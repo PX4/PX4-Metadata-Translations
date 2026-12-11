@@ -2356,7 +2356,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/10229254/message</name>
   <message>
-  <source>Return mission landing: climb to {1m_v}</source>
+  <source>Return mission landing: climb to {1m_v} AMSL</source>
   </message>
 </context>
 <context>
@@ -3759,6 +3759,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/default/events/5353603/message</name>
+  <message>
+  <source>Return: start return at {1m_v} above destination ({2m_v} AMSL)</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/default/events/5371654/message</name>
   <message>
   <source>Magnetometer sensor #{1} failure: {2}</source>
@@ -3768,12 +3774,6 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/5371654/description</name>
   <message>
   <source>Land immediately and check the system.</source>
-  </message>
-</context>
-<context>
-  <name>/components/1/event_groups/default/events/5383828/message</name>
-  <message>
-  <source>Return: start return at {1m_v} ({2m_v} above destination)</source>
   </message>
 </context>
 <context>
