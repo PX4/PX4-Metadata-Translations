@@ -8696,7 +8696,7 @@ Has no effect if COM_ARMABLE is 0.
 <context>
   <name>/parameters/COM_ARM_RTL_REQ/longDesc</name>
   <message>
-  <source>Only used when RTL_TYPE is 5 (rally points only), where Return has no destination without a rally point. Set to 0 to only warn.
+  <source>Only used when RTL_TYPE is 5 (rally points only), where Return has no destination without a rally point. Set to 0 to only warn when arming.
 </source>
   </message>
 </context>
@@ -42238,6 +42238,20 @@ Set to 0 to disable noise.
   <name>/parameters/SIH_OF_RATE/longDesc</name>
   <message>
   <source>The simulated sensor integrates the flow over one publication interval.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_PLAT_VN/shortDesc</name>
+  <message>
+  <source>Platform velocity towards north</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_PLAT_VN/longDesc</name>
+  <message>
+  <source>Velocity of the ground, to simulate taking off from and landing on a moving platform.
+While on the ground, a multicopter or VTOL moves with it.
 </source>
   </message>
 </context>

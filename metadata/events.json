@@ -1981,7 +1981,7 @@
                   "type": "uint8_t"
                 }
               ],
-              "description": "Return mode falls back to the current position without a rally point. Upload at least one rally point, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 5 (rally points only).\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns.\n</profile>",
+              "description": "Return mode is not available without a rally point: a switch to Return is denied, and a failsafe with the Return action switches to Hold instead. Upload at least one rally point, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 5 (rally points only).\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns; in flight it is an error either way.\n</profile>",
               "message": "No rally point configured",
               "name": "check_rally_point_missing"
             },

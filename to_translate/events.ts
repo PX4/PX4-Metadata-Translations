@@ -1898,10 +1898,10 @@ This check can be configured via &lt;param&gt;EKF2_ABL_LIM&lt;/param&gt; paramet
 <context>
   <name>/components/1/event_groups/arming_check/events/4554738/description</name>
   <message>
-  <source>Return mode falls back to the current position without a rally point. Upload at least one rally point, or change &lt;param&gt;RTL_TYPE&lt;/param&gt;.
+  <source>Return mode is not available without a rally point: a switch to Return is denied, and a failsafe with the Return action switches to Hold instead. Upload at least one rally point, or change &lt;param&gt;RTL_TYPE&lt;/param&gt;.
 
 &lt;profile name="dev"&gt; This check is active when RTL_TYPE is set to 5 (rally points only).
-&lt;param&gt;COM_ARM_RTL_REQ&lt;/param&gt; sets whether it denies arming or only warns.
+&lt;param&gt;COM_ARM_RTL_REQ&lt;/param&gt; sets whether it denies arming or only warns; in flight it is an error either way.
 &lt;/profile&gt;</source>
   </message>
 </context>
