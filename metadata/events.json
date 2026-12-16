@@ -1642,6 +1642,21 @@
               "message": "Mode not suitable for arming",
               "name": "check_modes_cannot_takeoff"
             },
+            "1892572": {
+              "arguments": [
+                {
+                  "name": "modes",
+                  "type": "navigation_mode_group_t"
+                },
+                {
+                  "name": "health_component_index",
+                  "type": "uint8_t"
+                }
+              ],
+              "description": "Route-following Return requires a multicopter and firmware with the mission route cache. Choose another <param>RTL_TYPE</param> or set <param>COM_ARM_RTL_REQ</param> to 0 to allow arming. If activated, Return uses the destinations and flight path of <param>RTL_TYPE</param> 0.",
+              "message": "RTL_TYPE 7 unavailable",
+              "name": "check_rtl_type_7_unavailable"
+            },
             "1917030": {
               "arguments": [
                 {
@@ -2420,6 +2435,21 @@
               "description": "Recalibrate the RC.",
               "message": "RC calibration for channel {3} invalid: TRIM less than MIN ({4} less than {5})",
               "name": "check_rc_trim_too_small"
+            },
+            "8658329": {
+              "arguments": [
+                {
+                  "name": "modes",
+                  "type": "navigation_mode_group_t"
+                },
+                {
+                  "name": "health_component_index",
+                  "type": "uint8_t"
+                }
+              ],
+              "description": "Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. A switch to Return is denied, and a failsafe with the Return action switches to Hold instead. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter.\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns; in flight it is an error either way.\n</profile>",
+              "message": "No mission route for Return",
+              "name": "check_rtl_route_unavailable"
             },
             "8713942": {
               "arguments": [
@@ -3246,6 +3276,10 @@
               "message": "Launch detected: enable motors",
               "name": "launch_detection_enable_motors"
             },
+            "14459572": {
+              "message": "Return: mission route found",
+              "name": "rtl_route_found"
+            },
             "14530735": {
               "arguments": [
                 {
@@ -3504,6 +3538,14 @@
             "16347639": {
               "message": "Landing, flaring",
               "name": "fixedwing_position_control_landing_circle_flaring"
+            },
+            "16371175": {
+              "message": "Return: out of memory for mission route, holding",
+              "name": "rtl_route_executor_failed"
+            },
+            "16377690": {
+              "message": "Return: no mission route, holding",
+              "name": "rtl_route_unavailable"
             },
             "16408389": {
               "message": "Geofence update failed, previous fence still active",

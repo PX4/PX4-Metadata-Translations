@@ -8696,7 +8696,7 @@ Has no effect if COM_ARMABLE is 0.
 <context>
   <name>/parameters/COM_ARM_RTL_REQ/longDesc</name>
   <message>
-  <source>Only used when RTL_TYPE is 5 (rally points only), where Return has no destination without a rally point. Set to 0 to only warn when arming.
+  <source>RTL_TYPE 5 requires a rally point. RTL_TYPE 7 requires a multicopter, firmware with the mission route cache and a usable mission route. Set to 0 to only warn when arming.
 </source>
   </message>
 </context>
@@ -24392,11 +24392,7 @@ arms and to the lower left disarms the vehicle.
 <context>
   <name>/parameters/MAN_DEADZONE/longDesc</name>
   <message>
-  <source>Range around stick center ignored to prevent
-vehicle drift from stick hardware inaccuracy.
-
-Does not apply to any precise constant input like
-throttle and attitude or rate piloting.
+  <source>Range around stick center ignored to prevent vehicle drift from stick hardware inaccuracy. Multicopters do not apply it to precise constant input like throttle and attitude or rate piloting. Rover manual modes apply it to every stick.
 </source>
   </message>
 </context>
@@ -24491,9 +24487,9 @@ Only applies to fixed-wing vehicles.
   <name>/parameters/MIS_MC_SEG_DIST/longDesc</name>
   <message>
   <source>Mission legs up to this much farther from the vehicle than the nearest leg
-are also considered for the rejoin (MIS_ROUTE_JOIN). Example: with the
-nearest leg 10 m away and the current leg 35 m away, 30 m rejoins the
-current leg.
+are also considered for the rejoin (MIS_ROUTE_JOIN) and for the Return
+along the route (RTL_TYPE 7). Example: with the nearest leg 10 m away and
+the current leg 35 m away, 30 m rejoins the current leg.
 </source>
   </message>
 </context>
@@ -32897,6 +32893,22 @@ negative : true when channel&lt;th
   </message>
 </context>
 <context>
+  <name>/parameters/RTL_RP_SEG_DIST/shortDesc</name>
+  <message>
+  <source>Leg search margin for rally points of the route Return</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/RTL_RP_SEG_DIST/longDesc</name>
+  <message>
+  <source>With RTL_TYPE 7, the Return can leave the mission route for a rally point
+on its nearest leg, and on legs up to this much farther from it. Example:
+with the nearest leg 10 m away and another leg 35 m away, 30 m considers
+both.
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/RTL_TIME_FACTOR/shortDesc</name>
   <message>
   <source>Return time estimate safety margin factor</source>
@@ -32946,6 +32958,8 @@ negative : true when channel&lt;th
 - 5 (Direct to rally point only): Return directly to safe landing point (do not consider mission landing and Home).
 
 - 6 (Home if battery allows, else rally point): Return to home if time estimate to home is less than battery remaining estimate. Otherwise, or if battery remaining estimate is not available, return to the closest safe point (home or rally point).
+
+- 7 (Mission route to rally point, landing or home): On multicopters with the mission route cache, follow the route to a rally point. Without a usable rally point, follow the route to the mission landing or back to its start and then to home. Other configurations use type 0.
 </source>
   </message>
 </context>
@@ -32989,6 +33003,12 @@ negative : true when channel&lt;th
   <name>/parameters/RTL_TYPE/values/6/description</name>
   <message>
   <source>Home if battery allows, else rally point</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/RTL_TYPE/values/7/description</name>
+  <message>
+  <source>Mission route to rally point, landing or home</source>
   </message>
 </context>
 <context>
@@ -33310,19 +33330,6 @@ in Acro, Stabilized and Position mode.
   <name>/parameters/RO_YAW_RATE_TH/longDesc</name>
   <message>
   <source>The minimum threshold for the yaw rate measurement not to be interpreted as zero.
-</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/RO_YAW_STICK_DZ/shortDesc</name>
-  <message>
-  <source>Yaw stick deadzone</source>
-  </message>
-</context>
-<context>
-  <name>/parameters/RO_YAW_STICK_DZ/longDesc</name>
-  <message>
-  <source>Percentage of stick input range that will be interpreted as zero around the stick centered value.
 </source>
   </message>
 </context>
