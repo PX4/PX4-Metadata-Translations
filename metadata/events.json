@@ -1266,6 +1266,21 @@
               "message": "Not enough GPS Satellites",
               "name": "check_estimator_gps_num_sats_too_low"
             },
+            "13263836": {
+              "arguments": [
+                {
+                  "name": "modes",
+                  "type": "navigation_mode_group_t"
+                },
+                {
+                  "name": "health_component_index",
+                  "type": "uint8_t"
+                }
+              ],
+              "description": "The vehicle is not following the roll and pitch rate setpoint.\n\n<profile name=\"dev\"> This check can be configured via <param>FD_RATE_ERR</param> parameter.\n</profile>",
+              "message": "Rate tracking failure detected",
+              "name": "check_failure_detector_rate"
+            },
             "1326449": {
               "arguments": [
                 {
@@ -5051,6 +5066,29 @@
               "message": "Avionics Power high: {3:.2} Volt",
               "name": "check_avionics_power_high"
             },
+            "15346524": {
+              "arguments": [
+                {
+                  "name": "modes",
+                  "type": "navigation_mode_group_t"
+                },
+                {
+                  "name": "health_component_index",
+                  "type": "uint8_t"
+                },
+                {
+                  "name": "arg0",
+                  "type": "uint8_t"
+                },
+                {
+                  "name": "arg1",
+                  "type": "uint8_t"
+                }
+              ],
+              "description": "Fewer batteries are connected and reporting than the vehicle is configured to have. This blocks arming.\n\n<profile name=\"dev\"> This check can be configured via <param>SYS_HAS_NUM_BAT</param> parameter.\n</profile>",
+              "message": "{3} of {4} batteries connected",
+              "name": "check_battery_count_low"
+            },
             "15388760": {
               "arguments": [
                 {
@@ -5684,6 +5722,25 @@
               "description": "<profile name=\"dev\"> Most likely the airspeed selector module is not running. This check can be configured via <param>SYS_HAS_NUM_ASPD</param> parameter.\n</profile>",
               "message": "No airspeed data",
               "name": "check_airspeed_no_data"
+            },
+            "9837227": {
+              "arguments": [
+                {
+                  "name": "modes",
+                  "type": "navigation_mode_group_t"
+                },
+                {
+                  "name": "health_component_index",
+                  "type": "uint8_t"
+                },
+                {
+                  "name": "arg0",
+                  "type": "uint8_t"
+                }
+              ],
+              "description": "The battery's status wasn't updated for more than 5 seconds.",
+              "message": "Battery {3} timed out",
+              "name": "check_battery_stale"
             }
           }
         }

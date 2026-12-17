@@ -1385,6 +1385,21 @@
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/arming_check/events/13263836/message</name>
+  <message>
+  <source>Rate tracking failure detected</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/arming_check/events/13263836/description</name>
+  <message>
+  <source>The vehicle is not following the roll and pitch rate setpoint.
+
+&lt;profile name="dev"&gt; This check can be configured via &lt;param&gt;FD_RATE_ERR&lt;/param&gt; parameter.
+&lt;/profile&gt;</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/arming_check/events/1326449/message</name>
   <message>
   <source>Gyro {3} uncalibrated</source>
@@ -4646,6 +4661,21 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/health/events/15346524/message</name>
+  <message>
+  <source>{3} of {4} batteries connected</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/health/events/15346524/description</name>
+  <message>
+  <source>Fewer batteries are connected and reporting than the vehicle is configured to have. This blocks arming.
+
+&lt;profile name="dev"&gt; This check can be configured via &lt;param&gt;SYS_HAS_NUM_BAT&lt;/param&gt; parameter.
+&lt;/profile&gt;</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/health/events/15388760/message</name>
   <message>
   <source>Compass sensor {3} missing</source>
@@ -5056,6 +5086,18 @@ This check can be configured via &lt;param&gt;COM_ARM_HFLT_CHK&lt;/param&gt; par
   <message>
   <source>&lt;profile name="dev"&gt; Most likely the airspeed selector module is not running. This check can be configured via &lt;param&gt;SYS_HAS_NUM_ASPD&lt;/param&gt; parameter.
 &lt;/profile&gt;</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/health/events/9837227/message</name>
+  <message>
+  <source>Battery {3} timed out</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/health/events/9837227/description</name>
+  <message>
+  <source>The battery's status wasn't updated for more than 5 seconds.</source>
   </message>
 </context>
 </TS>

@@ -16009,6 +16009,25 @@ Setting this value to 0 disables the feature.
   </message>
 </context>
 <context>
+  <name>/parameters/FD_RATE_ERR/shortDesc</name>
+  <message>
+  <source>Roll and pitch rate tracking error threshold</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/FD_RATE_ERR/longDesc</name>
+  <message>
+  <source>Exceeding it for FD_RATE_ERR_T triggers like FD_TILT_ERROR. Not checked when landed or in VTOL transition. Below MC_{ROLL,PITCH}RATE_MAX and FW_{R,P}_RMAX* to also detect a vehicle that cannot rotate. 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/FD_RATE_ERR_T/shortDesc</name>
+  <message>
+  <source>Rate tracking failure trigger time</source>
+  </message>
+</context>
+<context>
   <name>/parameters/FD_TILT_ERROR/shortDesc</name>
   <message>
   <source>FailureDetector Max Tilt Error</source>
@@ -17094,19 +17113,26 @@ which is then logged as gps_dump and can be used for PPK.
 <context>
   <name>/parameters/GPS_SAT_INFO/shortDesc</name>
   <message>
-  <source>Enable sat info (if available)</source>
+  <source>Satellite info (if available)</source>
   </message>
 </context>
 <context>
-  <name>/parameters/GPS_SAT_INFO/values/0/description</name>
+  <name>/parameters/GPS_SAT_INFO/longDesc</name>
   <message>
-  <source>Disabled</source>
+  <source>Per signal is only output for logging the raw receiver data, e.g. with GPS_DUMP_COMM or the DroneCAN tunnel.
+</source>
   </message>
 </context>
 <context>
-  <name>/parameters/GPS_SAT_INFO/values/1/description</name>
+  <name>/parameters/GPS_SAT_INFO/bitmask/0/description</name>
   <message>
-  <source>Enabled</source>
+  <source>Per satellite</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/GPS_SAT_INFO/bitmask/1/description</name>
+  <message>
+  <source>Per signal (u-blox NAV-SIG)</source>
   </message>
 </context>
 <context>
@@ -41760,6 +41786,102 @@ Set this to another value if the default stream is already used for another purp
   </message>
 </context>
 <context>
+  <name>/parameters/SIH_ACC0_B_STD/shortDesc</name>
+  <message>
+  <source>IMU 0 accelerometer bias standard deviation</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC0_B_STD/longDesc</name>
+  <message>
+  <source>Steady-state standard deviation of the drifting bias, a first-order Gauss-Markov process. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC0_B_TAU/shortDesc</name>
+  <message>
+  <source>IMU 0 accelerometer bias correlation time</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC0_NOISE/shortDesc</name>
+  <message>
+  <source>IMU 0 accelerometer white noise density</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC0_NOISE/longDesc</name>
+  <message>
+  <source>Independent of the simulation rate. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC1_B_STD/shortDesc</name>
+  <message>
+  <source>IMU 1 accelerometer bias standard deviation</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC1_B_STD/longDesc</name>
+  <message>
+  <source>Steady-state standard deviation of the drifting bias, a first-order Gauss-Markov process. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC1_B_TAU/shortDesc</name>
+  <message>
+  <source>IMU 1 accelerometer bias correlation time</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC1_NOISE/shortDesc</name>
+  <message>
+  <source>IMU 1 accelerometer white noise density</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC1_NOISE/longDesc</name>
+  <message>
+  <source>Independent of the simulation rate. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC2_B_STD/shortDesc</name>
+  <message>
+  <source>IMU 2 accelerometer bias standard deviation</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC2_B_STD/longDesc</name>
+  <message>
+  <source>Steady-state standard deviation of the drifting bias, a first-order Gauss-Markov process. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC2_B_TAU/shortDesc</name>
+  <message>
+  <source>IMU 2 accelerometer bias correlation time</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC2_NOISE/shortDesc</name>
+  <message>
+  <source>IMU 2 accelerometer white noise density</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_ACC2_NOISE/longDesc</name>
+  <message>
+  <source>Independent of the simulation rate. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/SIH_DISTSNSR_EN/shortDesc</name>
   <message>
   <source>Enable the simulated downward facing distance sensor</source>
@@ -41937,6 +42059,102 @@ and this parameter value is overridden at simulation startup.
 if SIH_F_CT0 &lt;= 0.
 If SIH_F_CT0 &gt; 0, propeller model with advance ratio J is used
 and this parameter value is overridden at simulation startup.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR0_B_STD/shortDesc</name>
+  <message>
+  <source>IMU 0 gyroscope bias standard deviation</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR0_B_STD/longDesc</name>
+  <message>
+  <source>Steady-state standard deviation of the drifting bias, a first-order Gauss-Markov process. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR0_B_TAU/shortDesc</name>
+  <message>
+  <source>IMU 0 gyroscope bias correlation time</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR0_NOISE/shortDesc</name>
+  <message>
+  <source>IMU 0 gyroscope white noise density</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR0_NOISE/longDesc</name>
+  <message>
+  <source>Independent of the simulation rate. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR1_B_STD/shortDesc</name>
+  <message>
+  <source>IMU 1 gyroscope bias standard deviation</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR1_B_STD/longDesc</name>
+  <message>
+  <source>Steady-state standard deviation of the drifting bias, a first-order Gauss-Markov process. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR1_B_TAU/shortDesc</name>
+  <message>
+  <source>IMU 1 gyroscope bias correlation time</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR1_NOISE/shortDesc</name>
+  <message>
+  <source>IMU 1 gyroscope white noise density</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR1_NOISE/longDesc</name>
+  <message>
+  <source>Independent of the simulation rate. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR2_B_STD/shortDesc</name>
+  <message>
+  <source>IMU 2 gyroscope bias standard deviation</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR2_B_STD/longDesc</name>
+  <message>
+  <source>Steady-state standard deviation of the drifting bias, a first-order Gauss-Markov process. Set to 0 to disable.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR2_B_TAU/shortDesc</name>
+  <message>
+  <source>IMU 2 gyroscope bias correlation time</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR2_NOISE/shortDesc</name>
+  <message>
+  <source>IMU 2 gyroscope white noise density</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_GYR2_NOISE/longDesc</name>
+  <message>
+  <source>Independent of the simulation rate. Set to 0 to disable.
 </source>
   </message>
 </context>
@@ -42797,6 +43015,19 @@ airspeed sensor.
   </message>
 </context>
 <context>
+  <name>/parameters/SYS_HAS_NUM_BAT/shortDesc</name>
+  <message>
+  <source>Control how many batteries are required</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SYS_HAS_NUM_BAT/longDesc</name>
+  <message>
+  <source>Set to 0 to disable. Arming requires this many batteries that are connected and reported within the last 5 s. If the count drops below this value in flight and was met at arming, a critical battery warning is raised until disarm (action per COM_LOW_BAT_ACT). Not checked while CBRK_SUPPLY_CHK is set.
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/SYS_HAS_NUM_DIST/shortDesc</name>
   <message>
   <source>Number of distance sensors to check being available</source>
@@ -42883,6 +43114,31 @@ value, which can be used for log analysis).
   <name>/parameters/SYS_HITL/values/2/description</name>
   <message>
   <source>SIH enabled</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SYS_LED_OFF/shortDesc</name>
+  <message>
+  <source>Turn off the board status LEDs</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SYS_LED_OFF/longDesc</name>
+  <message>
+  <source>The LEDs are still on during boot, until PX4 has started.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SYS_LED_OFF/values/0/description</name>
+  <message>
+  <source>Disabled</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SYS_LED_OFF/values/1/description</name>
+  <message>
+  <source>Enabled</source>
   </message>
 </context>
 <context>
