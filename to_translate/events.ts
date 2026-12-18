@@ -1654,7 +1654,7 @@ This check can be configured via &lt;param&gt;FW_AIRSPD_MAX&lt;/param&gt; parame
 <context>
   <name>/components/1/event_groups/arming_check/events/1871713/message</name>
   <message>
-  <source>Mode not suitable for arming</source>
+  <source>Mode not suitable for vehicle arming</source>
   </message>
 </context>
 <context>
@@ -2009,7 +2009,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_LIM&lt;/param&gt; paramet
 <context>
   <name>/components/1/event_groups/arming_check/events/5704353/message</name>
   <message>
-  <source>Arm authorization denied</source>
+  <source>Vehicle arm authorization denied</source>
   </message>
 </context>
 <context>
@@ -2245,10 +2245,10 @@ This check can be configured via &lt;param&gt;EKF2_ABL_LIM&lt;/param&gt; paramet
 <context>
   <name>/components/1/event_groups/arming_check/events/8658329/description</name>
   <message>
-  <source>Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. A switch to Return is denied, and a failsafe with the Return action switches to Hold instead. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change &lt;param&gt;RTL_TYPE&lt;/param&gt;.
+  <source>Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change &lt;param&gt;RTL_TYPE&lt;/param&gt;.
 
 &lt;profile name="dev"&gt; This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter.
-&lt;param&gt;COM_ARM_RTL_REQ&lt;/param&gt; sets whether it denies arming or only warns; in flight it is an error either way.
+&lt;param&gt;COM_ARM_RTL_REQ&lt;/param&gt; sets whether it denies arming or only warns.
 &lt;/profile&gt;</source>
   </message>
 </context>
@@ -2447,7 +2447,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/10600202/message</name>
   <message>
-  <source>Arming denied: throttle not in safe position</source>
+  <source>Vehicle arming denied: throttle not in safe position</source>
   </message>
 </context>
 <context>
@@ -2779,6 +2779,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   </message>
 </context>
 <context>
+  <name>/components/1/event_groups/default/events/12945880/message</name>
+  <message>
+  <source>No terrain altitude, holding {1:.0m} AMSL until it is valid</source>
+  </message>
+</context>
+<context>
   <name>/components/1/event_groups/default/events/12957883/message</name>
   <message>
   <source>Start descending</source>
@@ -2788,6 +2794,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/12987489/message</name>
   <message>
   <source>Invalid configuration of necessary parameter RO_YAW_P</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/13076658/message</name>
+  <message>
+  <source>Terrain altitude valid again, following the terrain</source>
   </message>
 </context>
 <context>
@@ -2817,7 +2829,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/133277/message</name>
   <message>
-  <source>Arming denied: Resolve system health failures first</source>
+  <source>Vehicle arming denied: Resolve system health failures first</source>
   </message>
 </context>
 <context>
@@ -3142,7 +3154,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/15903356/message</name>
   <message>
-  <source>Route rejoin unavailable</source>
+  <source>Route rejoin unavailable, holding</source>
   </message>
 </context>
 <context>
@@ -3166,7 +3178,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/16017271/message</name>
   <message>
-  <source>Disarmed by {1}</source>
+  <source>Vehicle disarmed by {1}</source>
   </message>
 </context>
 <context>
@@ -3251,7 +3263,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/16558486/message</name>
   <message>
-  <source>Disarmed, don't throw</source>
+  <source>Vehicle disarmed, don't throw</source>
   </message>
 </context>
 <context>
@@ -3329,7 +3341,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/2066387/message</name>
   <message>
-  <source>Arming denied: calibrating</source>
+  <source>Vehicle arming denied: calibrating</source>
   </message>
 </context>
 <context>
@@ -3378,6 +3390,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/2566971/message</name>
   <message>
   <source>Disabling transmitting with IRIDIUM mavlink on instance {1} by command</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/2638762/message</name>
+  <message>
+  <source>Mission rejected: item {1} is below the minimum height above ground of {2:.1m}</source>
   </message>
 </context>
 <context>
@@ -3847,6 +3865,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/5494498/message</name>
   <message>
   <source>Mission rejected: Takeoff waypoint required</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/549931/message</name>
+  <message>
+  <source>Mission rejected: item {1} uses terrain-relative altitude, only supported for fixed-wing waypoints and loiters</source>
   </message>
 </context>
 <context>
@@ -4347,7 +4371,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/9091509/message</name>
   <message>
-  <source>Disarming denied: not landed</source>
+  <source>Vehicle disarming denied: not landed</source>
   </message>
 </context>
 <context>
@@ -4428,13 +4452,19 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
 <context>
   <name>/components/1/event_groups/default/events/9489139/message</name>
   <message>
-  <source>Armed by {1}</source>
+  <source>Vehicle armed by {1}</source>
   </message>
 </context>
 <context>
   <name>/components/1/event_groups/default/events/9537079/message</name>
   <message>
   <source>Obstacle message received in unsupported frame {1}</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/9554117/message</name>
+  <message>
+  <source>Mission rejected: the approach waypoint can not use terrain-relative altitude</source>
   </message>
 </context>
 <context>

@@ -1654,7 +1654,7 @@
                 }
               ],
               "description": "Switch to another mode first.",
-              "message": "Mode not suitable for arming",
+              "message": "Mode not suitable for vehicle arming",
               "name": "check_modes_cannot_takeoff"
             },
             "1892572": {
@@ -2123,7 +2123,7 @@
                   "type": "uint8_t"
                 }
               ],
-              "message": "Arm authorization denied",
+              "message": "Vehicle arm authorization denied",
               "name": "check_system_arm_auth_failed"
             },
             "5717196": {
@@ -2462,7 +2462,7 @@
                   "type": "uint8_t"
                 }
               ],
-              "description": "Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. A switch to Return is denied, and a failsafe with the Return action switches to Hold instead. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter.\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns; in flight it is an error either way.\n</profile>",
+              "description": "Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter.\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns.\n</profile>",
               "message": "No mission route for Return",
               "name": "check_rtl_route_unavailable"
             },
@@ -2753,7 +2753,7 @@
               "type": "append_health_and_arming_messages"
             },
             "10600202": {
-              "message": "Arming denied: throttle not in safe position",
+              "message": "Vehicle arming denied: throttle not in safe position",
               "name": "commander_arm_denied_throttle_unsafe"
             },
             "10658115": {
@@ -3091,6 +3091,16 @@
               "message": "{1} sensor #{2} failure: {3}",
               "name": "sensor_failover"
             },
+            "12945880": {
+              "arguments": [
+                {
+                  "name": "arg0",
+                  "type": "float"
+                }
+              ],
+              "message": "No terrain altitude, holding {1:.0m} AMSL until it is valid",
+              "name": "fixedwing_position_control_terrain_alt_hold"
+            },
             "12957883": {
               "message": "Start descending",
               "name": "fixedwing_position_control_descend"
@@ -3104,6 +3114,10 @@
               ],
               "message": "Invalid configuration of necessary parameter RO_YAW_P",
               "name": "mecanum_att_control_conf_invalid_yaw_p"
+            },
+            "13076658": {
+              "message": "Terrain altitude valid again, following the terrain",
+              "name": "fixedwing_position_control_terrain_alt_regained"
             },
             "13168253": {
               "arguments": [
@@ -3138,7 +3152,7 @@
                   "type": "uint32_t"
                 }
               ],
-              "message": "Arming denied: Resolve system health failures first",
+              "message": "Vehicle arming denied: Resolve system health failures first",
               "name": "commander_arm_denied_resolve_failures",
               "type": "append_health_and_arming_messages"
             },
@@ -3473,7 +3487,7 @@
               "name": "vtol_att_ctrl_quadchute_min_alt"
             },
             "15903356": {
-              "message": "Route rejoin unavailable",
+              "message": "Route rejoin unavailable, holding",
               "name": "mission_route_rejoin_unavailable"
             },
             "15909593": {
@@ -3504,7 +3518,7 @@
                   "type": "px4::arm_disarm_reason_t"
                 }
               ],
-              "message": "Disarmed by {1}",
+              "message": "Vehicle disarmed by {1}",
               "name": "commander_disarmed_by"
             },
             "1604295": {
@@ -3581,7 +3595,7 @@
               "name": "navigator_mis_add_to_or_rm_land"
             },
             "16558486": {
-              "message": "Disarmed, don't throw",
+              "message": "Vehicle disarmed, don't throw",
               "name": "mc_throw_launch_not_ready"
             },
             "16591495": {
@@ -3633,7 +3647,7 @@
               "name": "npfg_roll_command_uncertain"
             },
             "2066387": {
-              "message": "Arming denied: calibrating",
+              "message": "Vehicle arming denied: calibrating",
               "name": "commander_arm_denied_calibrating"
             },
             "2087806": {
@@ -3676,6 +3690,20 @@
               ],
               "message": "Disabling transmitting with IRIDIUM mavlink on instance {1} by command",
               "name": "mavlink_iridium_disable_cmd"
+            },
+            "2638762": {
+              "arguments": [
+                {
+                  "name": "arg0",
+                  "type": "int16_t"
+                },
+                {
+                  "name": "arg1",
+                  "type": "float"
+                }
+              ],
+              "message": "Mission rejected: item {1} is below the minimum height above ground of {2:.1m}",
+              "name": "navigator_mis_terrain_alt_below_min_gnd_dist"
             },
             "2659830": {
               "arguments": [
@@ -4186,6 +4214,16 @@
               "message": "Mission rejected: Takeoff waypoint required",
               "name": "navigator_mis_takeoff_missing"
             },
+            "549931": {
+              "arguments": [
+                {
+                  "name": "arg0",
+                  "type": "int16_t"
+                }
+              ],
+              "message": "Mission rejected: item {1} uses terrain-relative altitude, only supported for fixed-wing waypoints and loiters",
+              "name": "navigator_mis_terrain_alt_cmd"
+            },
             "5623108": {
               "message": "Manual control lost",
               "name": "commander_rc_lost"
@@ -4687,7 +4725,7 @@
               "name": "mavlink_mission_mis_req_ignored_busy"
             },
             "9091509": {
-              "message": "Disarming denied: not landed",
+              "message": "Vehicle disarming denied: not landed",
               "name": "commander_disarm_denied_not_landed"
             },
             "9092852": {
@@ -4749,7 +4787,7 @@
                   "type": "px4::arm_disarm_reason_t"
                 }
               ],
-              "message": "Armed by {1}",
+              "message": "Vehicle armed by {1}",
               "name": "commander_armed_by"
             },
             "9537079": {
@@ -4761,6 +4799,10 @@
               ],
               "message": "Obstacle message received in unsupported frame {1}",
               "name": "col_prev_unsup_frame"
+            },
+            "9554117": {
+              "message": "Mission rejected: the approach waypoint can not use terrain-relative altitude",
+              "name": "navigator_mis_approach_wp_terrain"
             },
             "961599": {
               "message": "Pilot took over using sticks",

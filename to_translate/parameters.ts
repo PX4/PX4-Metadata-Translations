@@ -6583,14 +6583,14 @@ Note: this is only useful for servos.
   <message>
   <source>Controls which checks are run to check airspeed data for validity. Only applied if ASPD_PRIMARY &gt; 0.
 
-Note: The missing data check (bit 0) is implicitly always enabled when ASPD_DO_CHECKS &gt; 0, even if bit 0 is not explicitly set.
+Clearing a bit clears a failure of that check.
 </source>
   </message>
 </context>
 <context>
   <name>/parameters/ASPD_DO_CHECKS/bitmask/0/description</name>
   <message>
-  <source>Only data missing check (triggers if more than 1s no data)</source>
+  <source>Data missing check (triggers if more than 1s no data. Always on, bit is ignored)</source>
   </message>
 </context>
 <context>
@@ -6614,7 +6614,7 @@ Note: The missing data check (bit 0) is implicitly always enabled when ASPD_DO_C
 <context>
   <name>/parameters/ASPD_DO_CHECKS/bitmask/4/description</name>
   <message>
-  <source>First principle check (airspeed change vs. throttle and pitch)</source>
+  <source>First principle check (TECS integrators, see ASPD_FP_THR)</source>
   </message>
 </context>
 <context>
@@ -6642,19 +6642,28 @@ Note: The missing data check (bit 0) is implicitly always enabled when ASPD_DO_C
   </message>
 </context>
 <context>
-  <name>/parameters/ASPD_FP_T_WINDOW/shortDesc</name>
+  <name>/parameters/ASPD_FP_PTCH/shortDesc</name>
   <message>
-  <source>First principle airspeed check time window</source>
+  <source>First principle check, pitch integrator limit</source>
   </message>
 </context>
 <context>
-  <name>/parameters/ASPD_FP_T_WINDOW/longDesc</name>
+  <name>/parameters/ASPD_FP_PTCH/longDesc</name>
   <message>
-  <source>Window for comparing airspeed change to throttle and pitch change.
-Triggers when the airspeed change within this window is negative while throttle increases
-and the vehicle pitches down.
-Is meant to catch degrading airspeed blockages as can happen when flying through icing conditions.
-Relies on  FW_THR_TRIM being set accurately.
+  <source>See ASPD_FP_THR.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/ASPD_FP_THR/shortDesc</name>
+  <message>
+  <source>First principle check, throttle integrator limit</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/ASPD_FP_THR/longDesc</name>
+  <message>
+  <source>The first principle check fails when throttle_integ &gt; ASPD_FP_THR and pitch_integ &lt; ASPD_FP_PTCH, using the TECS integrators after 60 s of level flight on the selected airspeed sensor with FW_USE_AIRSPD enabled. A failure persists until bit 4 of ASPD_DO_CHECKS is cleared.
 </source>
   </message>
 </context>
@@ -8200,6 +8209,19 @@ the specific camera setup is supporting.
   </message>
 </context>
 <context>
+  <name>/parameters/CBRK_BAT_CHK/shortDesc</name>
+  <message>
+  <source>Circuit breaker for battery checks</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/CBRK_BAT_CHK/longDesc</name>
+  <message>
+  <source>Setting this parameter to 284953 disables the battery warnings, arming checks and failsafes. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/CBRK_BUZZER/shortDesc</name>
   <message>
   <source>Circuit breaker for disabling buzzer</source>
@@ -8240,9 +8262,7 @@ and takeoff failure detection safety logic.
 <context>
   <name>/parameters/CBRK_SUPPLY_CHK/longDesc</name>
   <message>
-  <source>Setting this parameter to 894281 will disable the power valid
-checks in the commander.
-WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
+  <source>Setting this parameter to 894281 disables the flight controller power supply checks: 5V rail voltage, 5V overcurrent, power module connected and COM_POWER_COUNT. Boards that can't sense their supply skip these checks without it. The battery checks are disabled with CBRK_BAT_CHK. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
 </source>
   </message>
 </context>
@@ -24556,9 +24576,7 @@ If disabled, the vehicle will yaw towards the ROI in Mission and Hold mode.
 <context>
   <name>/parameters/MIS_ROUTE_JOIN/longDesc</name>
   <message>
-  <source>A multicopter joins the route near it instead of flying to the
-current item. Skipped items do not run. Keep this off for camera
-surveys, which would miss images.
+  <source>A multicopter joins the route near it instead of flying to the current item. If it cannot join, it holds and retries. Skipped items do not run. Keep this off for camera surveys, which would miss images.
 </source>
   </message>
 </context>
@@ -43023,7 +43041,7 @@ airspeed sensor.
 <context>
   <name>/parameters/SYS_HAS_NUM_BAT/longDesc</name>
   <message>
-  <source>Set to 0 to disable. Arming requires this many batteries that are connected and reported within the last 5 s. If the count drops below this value in flight and was met at arming, a critical battery warning is raised until disarm (action per COM_LOW_BAT_ACT). Not checked while CBRK_SUPPLY_CHK is set.
+  <source>Set to 0 to disable. Arming requires this many batteries that are connected and reported within the last 5 s. If the count drops below this value in flight and was met at arming, a critical battery warning is raised until disarm (action per COM_LOW_BAT_ACT). Not checked while CBRK_BAT_CHK is set.
 </source>
   </message>
 </context>
