@@ -17789,6 +17789,12 @@ Some are generic, while others are specifically fit to a certain vehicle with a 
   </message>
 </context>
 <context>
+  <name>/parameters/CA_AIRFRAME/values/16/description</name>
+  <message>
+  <source>Thrust Vectoring</source>
+  </message>
+</context>
+<context>
   <name>/parameters/CA_CS_LAUN_LK/shortDesc</name>
   <message>
   <source>Control surface launch lock enabled</source>
@@ -22419,6 +22425,19 @@ the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X
   <name>/parameters/CA_SV_TL_COUNT/values/4/description</name>
   <message>
   <source>4</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/CA_TVC_RPM_TRIM/shortDesc</name>
+  <message>
+  <source>Thrust vectoring trim rotor speed</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/CA_TVC_RPM_TRIM/longDesc</name>
+  <message>
+  <source>Rotor speed at which the vane torque coefficients are defined, typically the hover one. Used by the Thrust Vectoring airframe to scale the vane deflections with the airflow, which is proportional to the square of the rotor speed reported by the ESC of Motor 1. Set to 0, or without ESC telemetry, the airflow is taken proportional to the thrust setpoint divided by the hover thrust.
+</source>
   </message>
 </context>
 <context>
@@ -27275,6 +27294,19 @@ Set MC_PITCHRATE_K=1 to implement a PID in the parallel form.
   <name>/parameters/MC_PITCHRATE_P/longDesc</name>
   <message>
   <source>Pitch rate proportional gain, i.e. control output for angular speed error 1 rad/s.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MC_PRECESS_GAIN/shortDesc</name>
+  <message>
+  <source>Gyroscopic torque compensation gain</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MC_PRECESS_GAIN/longDesc</name>
+  <message>
+  <source>Cancels the gyroscopic torque that the angular momentum of the rotors exerts on the body when it rotates, using the rotor speeds reported by the ESCs. Dominant on single-rotor vehicles; on multirotors it only matters when the CW and CCW rotors spin at different speeds. Set to 0 to disable.
 </source>
   </message>
 </context>
@@ -39305,10 +39337,7 @@ This can be enabled if the sensors have static and dynamic ports swapped.
 <context>
   <name>/parameters/SENS_FLOW0_DELAY/longDesc</name>
   <message>
-  <source>Assumes measurement is timestamped at trailing edge of integration
-period. Applied to timestamp_sample of the published data. The default
-matches a DroneCAN flow node, whose frame reaches the flight controller
-about 7 ms after its integration window closes.
+  <source>Time from the end of the flow integration interval to the sample timestamp. Must include the transport latency if samples are stamped on arrival, e.g. DroneCAN nodes or MAVLink sensors without timesync. The default matches a DroneCAN flow node.
 </source>
   </message>
 </context>
@@ -39420,10 +39449,7 @@ is less than 50% of this value.
 <context>
   <name>/parameters/SENS_FLOW1_DELAY/longDesc</name>
   <message>
-  <source>Assumes measurement is timestamped at trailing edge of integration
-period. Applied to timestamp_sample of the published data. The default
-matches a DroneCAN flow node, whose frame reaches the flight controller
-about 7 ms after its integration window closes.
+  <source>Time from the end of the flow integration interval to the sample timestamp. Must include the transport latency if samples are stamped on arrival, e.g. DroneCAN nodes or MAVLink sensors without timesync. The default matches a DroneCAN flow node.
 </source>
   </message>
 </context>
@@ -42567,6 +42593,13 @@ Refer to SIH_F_T_MAX for the thrust for FW, Tailsitter, and VTOL pusher.
   </message>
 </context>
 <context>
+  <name>/parameters/SIH_VEHICLE_TYPE/longDesc</name>
+  <message>
+  <source>The ducted fan is only available in builds that include the thrust vectoring airframe (CONFIG_CONTROL_ALLOCATOR_THRUST_VECTORING).
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/SIH_VEHICLE_TYPE/values/0/description</name>
   <message>
   <source>Quadcopter</source>
@@ -42606,6 +42639,12 @@ Refer to SIH_F_T_MAX for the thrust for FW, Tailsitter, and VTOL pusher.
   <name>/parameters/SIH_VEHICLE_TYPE/values/6/description</name>
   <message>
   <source>Rover Differential</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/SIH_VEHICLE_TYPE/values/7/description</name>
+  <message>
+  <source>Ducted Fan</source>
   </message>
 </context>
 <context>
