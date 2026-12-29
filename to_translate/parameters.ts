@@ -46406,6 +46406,19 @@ https://docs.px4.io/main/en/modules/modules_driver.html#zenoh
   </message>
 </context>
 <context>
+  <name>/parameters/ZENOH_NS_IDX/shortDesc</name>
+  <message>
+  <source>Define an index-based message namespace</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/ZENOH_NS_IDX/longDesc</name>
+  <message>
+  <source>Puts all topics under uav_ followed by the index. Set to -1 to disable. Not used when zenoh start -n gives the namespace.
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/ZENOH_PUB_CC/shortDesc</name>
   <message>
   <source>Zenoh publisher congestion control (global default)</source>
