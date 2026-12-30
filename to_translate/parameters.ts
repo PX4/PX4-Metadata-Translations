@@ -12772,7 +12772,7 @@ only fused when landing_target_pose.rel_vel_ekf2_valid is true.
   <name>/parameters/EKF2_HGT_REF/longDesc</name>
   <message>
   <source>When multiple height sources are enabled at the same time, the height estimate will always converge towards the reference height source selected by this parameter. The range sensor and vision options should only be used when for operation over a flat surface as the local NED origin will move up and down with ground level.
-If GPS is set as reference and EKF2_GPS_CTRL is not 0, the GPS altitude is still used to initiaize the bias of the other height sensors, regardless of the altitude fusion bit in EKF2_GPS_CTRL.
+If GPS is set as reference and EKF2_GPS_CTRL is not 0, the GPS altitude is still used to initialize the bias of the other height sensors, regardless of the altitude fusion bit in EKF2_GPS_CTRL.
 </source>
   </message>
 </context>
@@ -15229,7 +15229,7 @@ increase airspeed more aggressively.
 Has to be set according to the vehicle's stall speed (which should be set in FW_AIRSPD_STALL),
 with some margin between the stall speed and minimum airspeed.
 This value corresponds to the desired minimum speed with the default load factor (level flight, default weight),
-and is automatically adpated to the current load factor (calculated from roll setpoint and WEIGHT_GROSS/WEIGHT_BASE).
+and is automatically adapted to the current load factor (calculated from roll setpoint and WEIGHT_GROSS/WEIGHT_BASE).
 </source>
   </message>
 </context>
@@ -17338,7 +17338,7 @@ positives in electrically noisy environments.
 <context>
   <name>/parameters/GPS_UBX_MIN_CNO/longDesc</name>
   <message>
-  <source>When set to 0 (default), default minimum satellite signal level set by u-blox wll be used.
+  <source>When set to 0 (default), default minimum satellite signal level set by u-blox will be used.
 </source>
   </message>
 </context>
@@ -17994,7 +17994,7 @@ Use negative values if the swash plate needs to move down to provide upwards thr
 <context>
   <name>/parameters/CA_HELI_RPM_P/longDesc</name>
   <message>
-  <source>Ratio between rpm error devided by 1000 to how much normalized output gets added to correct for it.
+  <source>Ratio between rpm error divided by 1000 to how much normalized output gets added to correct for it.
 
 motor_command = throttle_curve + CA_HELI_RPM_P * (rpm_setpoint - rpm_measurement) / 1000
 
@@ -23135,7 +23135,7 @@ on the local network.
 <context>
   <name>/parameters/MAV_0_FLOW_CTRL/longDesc</name>
   <message>
-  <source>This is used to force flow control on or off for the the mavlink
+  <source>This is used to force flow control on or off for the mavlink
 instance. By default it is auto detected. Use when auto detection fails.
 
 </source>
@@ -23441,7 +23441,7 @@ on the local network.
 <context>
   <name>/parameters/MAV_1_FLOW_CTRL/longDesc</name>
   <message>
-  <source>This is used to force flow control on or off for the the mavlink
+  <source>This is used to force flow control on or off for the mavlink
 instance. By default it is auto detected. Use when auto detection fails.
 
 </source>
@@ -23747,7 +23747,7 @@ on the local network.
 <context>
   <name>/parameters/MAV_2_FLOW_CTRL/longDesc</name>
   <message>
-  <source>This is used to force flow control on or off for the the mavlink
+  <source>This is used to force flow control on or off for the mavlink
 instance. By default it is auto detected. Use when auto detection fails.
 
 </source>
@@ -26213,7 +26213,7 @@ limit descending velocity to "MPC_LAND_CRWL" below this altitude.
 <context>
   <name>/parameters/MPC_LAND_CRWL/longDesc</name>
   <message>
-  <source>Used below MPC_LAND_ALT3 if distance sensor data is availabe.
+  <source>Used below MPC_LAND_ALT3 if distance sensor data is available.
 </source>
   </message>
 </context>
