@@ -1672,7 +1672,7 @@ This check can be configured via &lt;param&gt;FW_AIRSPD_MAX&lt;/param&gt; parame
 <context>
   <name>/components/1/event_groups/arming_check/events/1892572/description</name>
   <message>
-  <source>Route-following Return requires a multicopter and firmware with the mission route cache. Choose another &lt;param&gt;RTL_TYPE&lt;/param&gt; or set &lt;param&gt;COM_ARM_RTL_REQ&lt;/param&gt; to 0 to allow arming. If activated, Return uses the destinations and flight path of &lt;param&gt;RTL_TYPE&lt;/param&gt; 0.</source>
+  <source>Route-following Return requires a multicopter or fixed-wing and firmware with the mission route cache. Choose another &lt;param&gt;RTL_TYPE&lt;/param&gt; or set &lt;param&gt;COM_ARM_RTL_REQ&lt;/param&gt; to 0 to allow arming. If activated, Return uses the destinations and flight path of &lt;param&gt;RTL_TYPE&lt;/param&gt; 0.</source>
   </message>
 </context>
 <context>
@@ -2247,7 +2247,7 @@ This check can be configured via &lt;param&gt;EKF2_ABL_LIM&lt;/param&gt; paramet
   <message>
   <source>Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change &lt;param&gt;RTL_TYPE&lt;/param&gt;.
 
-&lt;profile name="dev"&gt; This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter.
+&lt;profile name="dev"&gt; This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter or fixed-wing.
 &lt;param&gt;COM_ARM_RTL_REQ&lt;/param&gt; sets whether it denies arming or only warns.
 &lt;/profile&gt;</source>
   </message>
@@ -2914,6 +2914,12 @@ This check can be configured via &lt;param&gt;EKF2_ABL_GYRLIM&lt;/param&gt; para
   <name>/components/1/event_groups/default/events/14080694/description</name>
   <message>
   <source>&lt;param&gt;MPC_Z_V_AUTO_DN&lt;/param&gt; is set to {1:.0}.</source>
+  </message>
+</context>
+<context>
+  <name>/components/1/event_groups/default/events/14090598/message</name>
+  <message>
+  <source>Flying back to approach waypoint before landing</source>
   </message>
 </context>
 <context>

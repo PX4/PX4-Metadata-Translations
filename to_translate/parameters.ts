@@ -8716,7 +8716,7 @@ Has no effect if COM_ARMABLE is 0.
 <context>
   <name>/parameters/COM_ARM_RTL_REQ/longDesc</name>
   <message>
-  <source>RTL_TYPE 5 requires a rally point. RTL_TYPE 7 requires a multicopter, firmware with the mission route cache and a usable mission route. Set to 0 to only warn when arming.
+  <source>RTL_TYPE 5 requires a rally point. RTL_TYPE 7 requires a multicopter or fixed-wing, firmware with the mission route cache and a usable mission route. Set to 0 to only warn when arming.
 </source>
   </message>
 </context>
@@ -24526,6 +24526,32 @@ Set a value of zero or less to disable.
   </message>
 </context>
 <context>
+  <name>/parameters/MIS_FW_SEG_DIST/shortDesc</name>
+  <message>
+  <source>Leg search margin of the fixed-wing route Return</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_FW_SEG_DIST/longDesc</name>
+  <message>
+  <source>As MIS_MC_SEG_DIST, for a fixed-wing with RTL_TYPE 7. Set it above NAV_LOITER_RAD, so that a vehicle on a circle keeps to its leg.
+</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_FW_UTURN_PEN/shortDesc</name>
+  <message>
+  <source>Extra route length that a fixed-wing accepts to avoid a U-turn</source>
+  </message>
+</context>
+<context>
+  <name>/parameters/MIS_FW_UTURN_PEN/longDesc</name>
+  <message>
+  <source>With RTL_TYPE 7, turning back on the route counts as this much longer. With a rally point 1 km behind and one 3 km ahead, 4000 m flies on to the one ahead.
+</source>
+  </message>
+</context>
+<context>
   <name>/parameters/MIS_LND_ABRT_ALT/shortDesc</name>
   <message>
   <source>Landing abort min altitude</source>
@@ -33035,7 +33061,7 @@ both.
 
 - 6 (Home if battery allows, else rally point): Return to home if time estimate to home is less than battery remaining estimate. Otherwise, or if battery remaining estimate is not available, return to the closest safe point (home or rally point).
 
-- 7 (Mission route to rally point, landing or home): On multicopters with the mission route cache, follow the route to a rally point. Without a usable rally point, follow the route to the mission landing or back to its start and then to home. Other configurations use type 0.
+- 7 (Mission route to rally point, landing or home): On multicopters and fixed-wings with the mission route cache, follow the route to a rally point. Without a usable rally point, follow the route to the mission landing or back to its start and then to home. Other configurations use type 0.
 </source>
   </message>
 </context>

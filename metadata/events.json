@@ -1668,7 +1668,7 @@
                   "type": "uint8_t"
                 }
               ],
-              "description": "Route-following Return requires a multicopter and firmware with the mission route cache. Choose another <param>RTL_TYPE</param> or set <param>COM_ARM_RTL_REQ</param> to 0 to allow arming. If activated, Return uses the destinations and flight path of <param>RTL_TYPE</param> 0.",
+              "description": "Route-following Return requires a multicopter or fixed-wing and firmware with the mission route cache. Choose another <param>RTL_TYPE</param> or set <param>COM_ARM_RTL_REQ</param> to 0 to allow arming. If activated, Return uses the destinations and flight path of <param>RTL_TYPE</param> 0.",
               "message": "RTL_TYPE 7 unavailable",
               "name": "check_rtl_type_7_unavailable"
             },
@@ -2462,7 +2462,7 @@
                   "type": "uint8_t"
                 }
               ],
-              "description": "Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter.\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns.\n</profile>",
+              "description": "Return cannot follow the mission route from here, the vehicle has no position or Home yet, or the mission, rally points or fence are still loading. Upload a mission the vehicle can join, with a rally point, landing or Home it can reach along it, or change <param>RTL_TYPE</param>.\n\n<profile name=\"dev\"> This check is active when RTL_TYPE is set to 7 (mission route) on a multicopter or fixed-wing.\n<param>COM_ARM_RTL_REQ</param> sets whether it denies arming or only warns.\n</profile>",
               "message": "No mission route for Return",
               "name": "check_rtl_route_unavailable"
             },
@@ -3258,6 +3258,10 @@
               "description": "<param>MPC_Z_V_AUTO_DN</param> is set to {1:.0}.",
               "message": "Descent speed has been constrained by max speed",
               "name": "mc_pos_ctrl_down_vel_set"
+            },
+            "14090598": {
+              "message": "Flying back to approach waypoint before landing",
+              "name": "rtl_route_back_to_approach"
             },
             "1410140": {
               "message": "Quad-chute triggered due to external command",
